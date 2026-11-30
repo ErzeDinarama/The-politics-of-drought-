@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drumming for Love: Drought and the Politics of Environmental Measurement</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050505;color:white;font-family:Arial,Helvetica,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}.top{position:fixed;top:22px;left:26px;right:26px;display:flex;align-items:start;justify-content:space-between;pointer-events:none}.brand{font-size:clamp(22px,3.5vw,52px);font-weight:1000;font-style:italic;letter-spacing:-.065em;line-height:.85}.hint{font-size:11px;letter-spacing:.15em;color:#aaa;text-align:right;line-height:1.8}.panel{position:fixed;bottom:22px;left:22px;width:min(410px,calc(100vw - 44px));background:#111e;border:1px solid #666;padding:16px;backdrop-filter:blur(12px);max-height:65vh;overflow:auto}.panel h2{margin:0 0 12px;font-size:15px}.acts{display:flex;gap:5px;margin-bottom:10px}.acts{flex-wrap:wrap;max-height:150px;overflow:auto}.acts button{flex:1 0 28%}.act-actions{display:flex;gap:6px;margin-bottom:12px}.act-actions button{font-size:11px;flex:1}button{background:#fff;color:#000;border:0;padding:9px 10px;font-weight:800;cursor:pointer}button.active{background:#e7baff}input,textarea{background:#222;color:white;border:1px solid #777;padding:9px;width:100%;margin:4px 0 9px;font:inherit}textarea{height:58px;resize:vertical}.buttons{display:flex;gap:6px;flex-wrap:wrap}.buttons button{font-size:11px}.media{display:flex;gap:7px;overflow-x:auto;margin-top:10px}.media article{flex:0 0 80px;position:relative}.media img,.media video{width:80px;height:58px;object-fit:cover;background:#333}.media article button{position:absolute;right:0;top:0;padding:2px 5px;background:#ff4869}.url{display:flex;gap:5px}.url input{min-width:0;margin:4px 0}.url button{margin:4px 0}.stage{position:fixed;right:25px;bottom:25px;width:min(54vw,650px);height:min(57vh,520px);background:#111;border:1px solid #777;display:none;flex-direction:column}.stage.on{display:flex}.stageheader{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;font-size:12px;letter-spacing:.09em}.stageheader button{padding:5px 10px}.stagecontent{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}.stagecontent img,.stagecontent video,.stagecontent iframe{width:100%;height:100%;object-fit:contain;border:0}.stagecontent iframe{background:#fff}.stagefoot{display:flex;align-items:center;justify-content:space-between;padding:8px}.stagefoot button{padding:5px 12px}.stagefoot span{font-size:12px}.floating-media{position:fixed;inset:0;pointer-events:none;overflow:hidden}.floating-media .tile{position:absolute;width:clamp(115px,15vw,245px);height:clamp(85px,12vw,175px);border:2px solid #fff;background:#161616;overflow:hidden;pointer-events:auto;cursor:pointer;box-shadow:0 10px 30px #0009;transition:opacity .2s}.floating-media .tile img,.floating-media .tile video{width:100%;height:100%;object-fit:cover}.floating-media .tile .webtile{height:100%;display:grid;place-items:center;padding:12px;font-size:12px;overflow-wrap:anywhere;color:white}.floating-media .tile .number{position:absolute;left:5px;top:5px;background:#000b;padding:3px 6px;font-size:11px}.footer{position:fixed;top:50%;right:18px;display:flex;flex-direction:column;gap:8px}.footer button{font-size:22px}.hide .panel,.hide .hint,.hide .footer{display:none}@media(max-width:720px){.panel{width:calc(100vw - 44px);bottom:12px;max-height:37vh}.stage{left:10px;right:10px;top:15%;bottom:auto;width:auto;height:43vh}.brand{font-size:25px}.hint{display:none}}
+
+/* Collapsible off-canvas editor */
+.panel{left:0;bottom:0;top:0;max-height:none;height:100vh;width:min(400px,calc(100vw - 52px));transform:translateX(calc(-100% - 2px));transition:transform .32s ease;z-index:20;border-left:0;border-top:0;border-bottom:0;padding:54px 18px 20px;background:#101010f5;}
+body.editor-open .panel{transform:translateX(0)}
+.drawer-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:21;background:#bdbdbd;color:#111;width:7px;height:42px;padding:0;border:0;border-radius:0 3px 3px 0;overflow:hidden;transition:left .32s ease,width .15s ease;}.drawer-toggle:hover{width:13px}
+.drawer-toggle span{font-size:10px;margin:0;line-height:1}body.editor-open .drawer-toggle{left:min(400px,calc(100vw - 52px))}body.editor-open .drawer-toggle span{display:none}
+.drawer-close{position:absolute;right:14px;top:12px;background:transparent;color:white;font-size:26px;padding:3px 8px}
+.hide .panel,.hide .drawer-toggle{display:none}
+@media(max-width:720px){.panel{top:0;bottom:0;height:100vh;max-height:none;width:min(400px,calc(100vw - 52px))}}
+.footer{z-index:12;right:12px}.stage{z-index:11}.stagefoot{gap:12px}.stagefoot #count{flex:1;text-align:center}.stagefoot #prev,.stagefoot #next{min-width:42px;font-size:18px}.footer:before{content:"ACT";font:bold 8px Arial;text-align:center;color:#fff;letter-spacing:.1em}.presentation-title{position:fixed;top:auto;bottom:17px;left:auto;right:18px;transform:none;z-index:9;text-align:right;font:normal 700 clamp(12px,1.25vw,17px)/1.2 Arial,Helvetica,sans-serif;color:white;pointer-events:none;text-shadow:0 1px 8px #000;max-width:65vw;white-space:nowrap}.presentation-title span{display:block;font-size:.82em;font-weight:400;margin-top:3px}@media(max-width:650px){.presentation-title{font-size:11px;white-space:normal;width:70vw;bottom:12px;right:12px}}
+/* Arial Regular throughout the editing interface, without bold or italics. */
+.panel, .panel *, .drawer-toggle, .drawer-toggle *, .drawer-close,
+.acts button, #viewToggle {font-family:Arial !important;font-weight:400 !important;font-style:normal !important;}
+
+/* Typography refinements: Arial regular throughout */
+.presentation-title, .presentation-title span {font-family:Arial !important;font-weight:400 !important;font-style:normal !important;}
+.panel label {font-family:Arial !important;font-size:13px !important;font-weight:400 !important;line-height:1.35;}
+.panel h2 {font-size:13px !important;font-weight:400 !important;}
+.panel input, .panel textarea {font-family:Arial !important;font-size:14px !important;font-weight:400 !important;}
+.panel button, .panel small {font-family:Arial !important;font-weight:400 !important;}
+.panel small {font-size:12px !important;line-height:1.45;}
+
+/* Equal-size, small, regular Arial for both lines of the bottom-right title. */
+.presentation-title,.presentation-title span{font-family:Arial !important;font-size:12px !important;font-weight:400 !important;font-style:normal !important;line-height:1.25 !important;letter-spacing:0 !important;}
+.presentation-title span{margin-top:0 !important;}
+/* Drag-to-reorder ACT tabs */
+.acts button{touch-action:pan-y;user-select:none;cursor:grab}
+.acts button:active{cursor:grabbing}
+.acts button.act-dragging{opacity:.4}
+.acts button.act-drop-target{outline:2px solid #e7baff;outline-offset:-2px}
+/* Conference layout refinements */
+.footer{top:25% !important;bottom:auto !important;right:12px !important;z-index:30 !important}
+.stage{bottom:90px !important;right:25px !important;z-index:20 !important}
+.presentation-title{z-index:25 !important}
+@media(max-width:720px){.stage{top:12% !important;bottom:auto !important;height:43vh !important}.footer{top:18% !important}}
+/* Final viewer placement: original bottom-right position, larger viewer. */
+.stage{top:auto !important;bottom:25px !important;right:25px !important;width:min(62vw,780px) !important;height:min(66vh,620px) !important;}
+/* Presentation title remains small, regular Arial, now bottom-left. */
+.presentation-title{left:18px !important;right:auto !important;bottom:17px !important;text-align:left !important;max-width:65vw !important;}
+@media(max-width:720px){.stage{left:10px !important;right:10px !important;top:12% !important;bottom:auto !important;width:calc(100vw - 20px) !important;height:52vh !important;}.presentation-title{left:12px !important;right:auto !important;bottom:12px !important;max-width:85vw !important;width:auto !important;}}
+
+/* Keep both image navigation arrows on one horizontal row immediately below media. */
+.stage{display:none;flex-direction:column;}
+.stage.on{display:flex;}
+.stagecontent{flex:1 1 auto;min-height:0;}
+.stagefoot{flex:0 0 44px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;padding:5px 9px;}
+.stagefoot #prev,.stagefoot #next{flex:0 0 38px;min-width:38px;height:32px;padding:4px 8px;}
+.stagefoot #count{flex:1;min-width:0;text-align:center;}
+.stagefoot #sourceLink{flex:0 1 auto;white-space:nowrap;}
+
+/* Tighten the complete viewer frame around its image, removing the large empty header band. */
+.stageheader{min-height:34px !important;padding:6px 10px !important;flex:0 0 34px !important;}
+.stagecontent{flex:1 1 auto !important;min-height:0 !important;}
+.stagefoot{flex:0 0 42px !important;min-height:42px !important;padding:5px 8px !important;}
+.stagecontent img,.stagecontent video{display:block !important;}
+</style><style id="act-navigation-clearance-fix">
+/* Keep both large ACT navigation buttons entirely above the media viewer. */
+.footer { top: 14% !important; bottom: auto !important; right: 12px !important; z-index: 30 !important; }
+@media (max-width:720px) { .footer { top: 10% !important; } }
+</style><style id="compact-centered-act-arrows">
+/* Compact ACT navigation, with arrows precisely centered in each white square. */
+.footer { gap: 6px !important; align-items: center !important; }
+.footer button { width: 34px !important; height: 34px !important; min-width: 34px !important; min-height: 34px !important; padding: 0 !important; margin: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; line-height: 1 !important; font: 400 18px Arial !important; text-align: center !important; }
+</style>
+</head><body class="editor-open"><canvas id="scene" width="1920" height="1032"></canvas><div class="presentation-title">Drumming for Love<span>Drought and the Politics of Environmental Measurement</span></div><button id="drawerToggle" class="drawer-toggle" aria-label="Toggle editing sidebar" title="Toggle editor" aria-expanded="true"><span>›</span></button><div class="panel" id="editorPanel"><button id="drawerClose" class="drawer-close" aria-label="Close editor">×</button><h2>EDIT YOUR PRESENTATION</h2><div class="acts" id="acts"><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT I</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT II</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT III</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT IV</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT V</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT VI</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT VII</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT VIII</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT IX</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT X</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT XI</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT XII</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT XIII</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT XIV</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT XV</button><button class="" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT XVI</button><button class="active" draggable="true" title="Drag to reorder this ACT with all its images and videos">ACT XVII</button></div><button id="viewToggle" aria-pressed="true" style="width: 100%; margin: 3px 0px 12px; font: 400 11px Arial; padding: 10px;">IMAGES: ALL RIBBONS</button><div class="act-actions"><button id="addAct">+ ADD RIBBON</button><button id="removeAct">REMOVE SELECTED</button></div><label>ACT TITLE<input id="title"></label><label>SHORT DESCRIPTION<textarea id="description"></textarea></label><div class="buttons"><button id="addFiles">+ IMAGES / GIFS / VIDEOS</button><button id="openMedia">VIEW MEDIA</button><button id="save" disabled="">SAVING 45 / 45</button></div><input id="files" type="file" accept="image/*,video/*" multiple="" hidden=""><div class="url"><input id="url" placeholder="Paste a webpage, image or video URL"><button id="addUrl">ADD URL</button></div><label>LINKS FOR THIS ACT (ONE URL PER IMAGE, IN ORDER)<textarea id="links" placeholder="https://example.com/source-1
+https://example.com/source-2"></textarea></label><div class="buttons"><button id="applyLinks">APPLY LINKS TO IMAGES</button></div><div class="media" id="media"><article><video src="blob:null/11f980e8-de77-411c-b66e-a1ea0ec97be3"></video><button>×</button><input placeholder="Link for image" style="width: 80px; font-size: 10px; padding: 4px; margin: 2px 0px;"></article></div><small style="color:#aaa">Paste an image with Ctrl+V, or drag files onto the page. Each flat stair holds one complete image or GIF, repeated as needed along the selected ACT ribbon. Click VIEW MEDIA to enlarge items. Webpages open in the media viewer. Browser embeds may be blocked by the source website.</small></div><div class="stage on" id="stage"><div class="stageheader"><strong id="stageTitle">ACT III</strong><button id="close">✕</button></div><div class="stagecontent" id="stageContent"><img src="blob:null/938fa24a-0ffd-483f-971e-6476d3793b0f"></div><div class="stagefoot"><a id="sourceLink" href="#" target="_blank" rel="noopener noreferrer" style="color:white;font:12px Arial;display:none">OPEN IMAGE LINK ↗</a><button id="prev" title="Previous image on this ribbon">←</button><span id="count">1 / 3</span><button id="next" title="Next image on this ribbon">→</button></div></div><div class="footer" aria-label="Change ACT ribbon"><button id="left" title="Previous ACT ribbon">←</button><button id="right" title="Next ACT ribbon">→</button></div>
+<script>
+const initial=[{title:'DROUGHT POLITICS',desc:'Drought, governance, and the conditions of measurement.',media:[]},{title:'THE POLITICS OF MEASUREMENT',desc:'What can environmental instruments read, and what remains unobserved?',media:[]},{title:'DRUMMING FOR LOVE',desc:'Aquatic insects, vibrations, and forms of environmental sensing.',media:[]}];
+let data=[{"title":"DROUGHT POLITICS","desc":"Drought, governance, and the conditions of measurement.","media":[{"type":"video","src":"media/act-01/image-001.mp4"}]},{"title":"THE POLITICS OF MEASUREMENT","desc":"What can environmental instruments read, and what remains unobserved?","media":[{"type":"image","src":"media/act-02/image-001.png"},{"type":"image","src":"media/act-02/image-002.png"},{"type":"image","src":"media/act-02/image-003.png"},{"type":"image","src":"media/act-02/image-004.png"},{"type":"image","src":"media/act-02/image-005.png"}]},{"title":"DRUMMING FOR LOVE","desc":"Aquatic insects, vibrations, and forms of environmental sensing.","media":[{"type":"image","src":"media/act-03/image-001.gif"},{"type":"image","src":"media/act-03/image-002.gif"},{"type":"image","src":"media/act-03/image-003.gif"}]},{"title":"NEW ACT","desc":"","media":[]},{"title":"NEW ACT","desc":"","media":[{"type":"image","src":"media/act-05/image-001.jpg"},{"type":"image","src":"media/act-05/image-002.jpg"},{"type":"image","src":"media/act-05/image-003.png"},{"type":"image","src":"media/act-05/image-004.jpg"},{"type":"image","src":"media/act-05/image-005.jpg"},{"type":"image","src":"media/act-05/image-006.jpg"},{"type":"image","src":"media/act-05/image-007.jpg"},{"type":"image","src":"media/act-05/image-008.jpg"},{"type":"image","src":"media/act-05/image-009.jpg"},{"type":"image","src":"media/act-05/image-010.jpg"}]},{"title":"NEW ACT","desc":"","media":[]},{"title":"NEW ACT","desc":"","media":[{"type":"image","src":"media/act-07/image-001.jpg"},{"type":"image","src":"media/act-07/image-002.jpg"},{"type":"image","src":"media/act-07/image-003.png"},{"type":"image","src":"media/act-07/image-004.png"}]},{"title":"NEW ACT","desc":"","media":[{"type":"image","src":"media/act-08/image-001.jpg"},{"type":"image","src":"media/act-08/image-002.jpg"},{"type":"image","src":"media/act-08/image-003.jpg"},{"type":"image","src":"media/act-08/image-004.png"},{"type":"video","src":"media/act-08/image-005.mp4"}]},{"title":"NEW ACT","desc":"","media":[]},{"title":"NEW ACT","desc":"","media":[]},{"title":"NEW ACT","desc":"","media":[{"type":"image","src":"media/act-11/image-001.gif"}]},{"title":"NEW ACT","desc":"","media":[{"type":"image","src":"media/act-12/image-001.gif"}]},{"title":"NEW ACT","desc":"","media":[{"type":"image","src":"media/act-13/image-001.jpg"},{"type":"image","src":"media/act-13/image-002.jpg"},{"type":"image","src":"media/act-13/image-003.jpg"},{"type":"image","src":"media/act-13/image-004.jpg"}]},{"title":"NEW ACT","desc":"","media":[{"type":"video","src":"media/act-14/image-001.mp4"},{"type":"video","src":"media/act-14/image-002.mp4"},{"type":"video","src":"media/act-14/image-003.mp4"},{"type":"video","src":"media/act-14/image-004.mp4"}]},{"title":"NEW ACT","desc":"","media":[]},{"title":"NEW ACT","desc":"","media":[{"type":"image","src":"media/act-16/image-001.png"},{"type":"image","src":"media/act-16/image-002.png"},{"type":"image","src":"media/act-16/image-003.png"},{"type":"image","src":"media/act-16/image-004.png"},{"type":"image","src":"media/act-16/image-005.png"},{"type":"image","src":"media/act-16/image-006.jpg"}]},{"title":"NEW ACT","desc":"","media":[{"type":"video","src":"media/act-17/image-001.mp4"}]}],selected=16,mediaIndex=0,showAllRibbons=true,angle=.28,tilt=-.19,zoom=1,drag=false,px=0,py=0,frame=0;
+const $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d');let W,H,dpr=1;
+$('drawerToggle').onclick=()=>{document.body.classList.toggle('editor-open');$('drawerToggle').setAttribute('aria-expanded',document.body.classList.contains('editor-open'))};$('drawerClose').onclick=()=>{document.body.classList.remove('editor-open');$('drawerToggle').setAttribute('aria-expanded','false')};
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+function roman(num){let out='';for(const [v,c] of [[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]){while(num>=v){out+=c;num-=v}}return out}
+$('addAct').onclick=()=>{data.push({title:'NEW ACT',desc:'',media:[]});select(data.length-1)};
+$('removeAct').onclick=()=>{if(data.length<=1){alert('Keep at least one ribbon.');return}data.splice(selected,1);select(Math.min(selected,data.length-1))};
+const viewToggle=document.createElement('button');viewToggle.id='viewToggle';viewToggle.style.cssText='width:100%;margin:3px 0 12px;font:400 11px Arial;padding:10px';
+const actsContainer=$('acts');actsContainer.parentNode.insertBefore(viewToggle,actsContainer.nextSibling);
+function updateViewToggle(){viewToggle.textContent=showAllRibbons?'IMAGES: ALL RIBBONS':'IMAGES: SELECTED RIBBON';viewToggle.setAttribute('aria-pressed',String(showAllRibbons));}
+viewToggle.onclick=()=>{showAllRibbons=!showAllRibbons;updateViewToggle()};updateViewToggle();
+let draggedActIndex=null, suppressActClick=false;
+function moveAct(from,to){
+  if(from===to||from<0||to<0||from>=data.length||to>=data.length)return;
+  const activeAct=data[selected];
+  const [moving]=data.splice(from,1);data.splice(to,0,moving);
+  selected=data.indexOf(activeAct);
+  // Texture cache is indexed by ACT position, so rebuild after moving ribbons.
+  for(const el of textureCache.values())if(el.tagName==='VIDEO')el.pause();
+  textureCache.clear();
+  renderControls();
+  if($('stage').classList.contains('on'))openStage();
+}
+function renderControls(){
+  $('acts').innerHTML='';
+  data.forEach((a,i)=>{
+    let b=document.createElement('button');b.textContent='ACT '+roman(i+1);
+    b.className=i===selected?'active':'';b.draggable=true;
+    b.title='Drag to reorder this ACT with all its images and videos';
+    b.onclick=()=>{if(suppressActClick)return;select(i)};
+    b.addEventListener('dragstart',e=>{draggedActIndex=i;b.classList.add('act-dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(i))});
+    b.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';b.classList.add('act-drop-target')});
+    b.addEventListener('dragleave',()=>b.classList.remove('act-drop-target'));
+    b.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();b.classList.remove('act-drop-target');const from=draggedActIndex;draggedActIndex=null;suppressActClick=true;moveAct(from,i);setTimeout(()=>suppressActClick=false,0)});
+    b.addEventListener('dragend',()=>{draggedActIndex=null;document.querySelectorAll('.acts button').forEach(x=>x.classList.remove('act-dragging','act-drop-target'))});
+    $('acts').append(b)
+  });
+  $('title').value=data[selected].title;$('description').value=data[selected].desc;
+  renderMedia();refreshTextures();syncLinks()
+}
+function select(i){selected=(i+data.length)%data.length;mediaIndex=0;renderControls();if($('stage').classList.contains('on')){if(data[selected].media.length)openStage();else $('stage').classList.remove('on')}};$('title').oninput=e=>data[selected].title=e.target.value;$('description').oninput=e=>data[selected].desc=e.target.value;
+function syncLinks(){$('links').value=data[selected].media.map(m=>m.link||'').join('\n')}
+$('applyLinks').onclick=()=>{let links=$('links').value.split(/\r?\n/);data[selected].media.forEach((m,i)=>{let v=(links[i]||'').trim();m.link=/^https?:\/\//i.test(v)?v:''});renderMedia();syncLinks()};
+function renderMedia(){$('media').innerHTML='';data[selected].media.forEach((m,i)=>{let a=document.createElement('article'),v=document.createElement(m.type==='video'?'video':'img');if(m.type==='web'){v=document.createElement('div');v.style.cssText='height:58px;background:#4d356b;font-size:10px;padding:6px;overflow:hidden';v.textContent='WEBPAGE'}else{v.src=m.src;if(m.type==='video')v.muted=true}a.append(v);let b=document.createElement('button');b.textContent='×';b.onclick=()=>{data[selected].media.splice(i,1);renderMedia();refreshTextures()};a.append(b);let l=document.createElement('input');l.placeholder='Link for image';l.value=m.link||'';l.style.cssText='width:80px;font-size:10px;padding:4px;margin:2px 0';l.onchange=()=>{m.link=/^https?:\/\//i.test(l.value.trim())?l.value.trim():'';syncLinks()};a.append(l);a.onclick=e=>{if(e.target!==b){mediaIndex=i;openStage()}};$('media').append(a)})}
+const textureCache=new Map();
+function refreshTextures(){
+  const valid=new Set();
+  data.forEach((act,a)=>act.media.forEach((m,i)=>{
+    const key=a+':'+i;valid.add(key);
+    const old=textureCache.get(key);
+    if(old&&old.dataset&&old.dataset.srcKey===m.src)return;
+    if(old&&old.tagName==='VIDEO')old.pause();
+    if(m.type==='image'){
+      const im=new Image();im.dataset.srcKey=m.src;im.src=m.src;textureCache.set(key,im);
+    }else if(m.type==='video'){
+      const v=document.createElement('video');v.dataset.srcKey=m.src;v.src=m.src;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.play().catch(()=>{});textureCache.set(key,v);
+    }else textureCache.delete(key);
+  }));
+  for(const [key,el] of textureCache){if(!valid.has(key)){if(el.tagName==='VIDEO')el.pause();textureCache.delete(key)}}
+}
+function drawTriangleTexture(im,p0,p1,p2,u0,v0,u1,v1,u2,v2){
+const den=u0*(v1-v2)+u1*(v2-v0)+u2*(v0-v1);if(Math.abs(den)<.00001)return;
+const a=(p0.x*(v1-v2)+p1.x*(v2-v0)+p2.x*(v0-v1))/den;
+const b=(p0.y*(v1-v2)+p1.y*(v2-v0)+p2.y*(v0-v1))/den;
+const c=(p0.x*(u2-u1)+p1.x*(u0-u2)+p2.x*(u1-u0))/den;
+const d=(p0.y*(u2-u1)+p1.y*(u0-u2)+p2.y*(u1-u0))/den;
+const e=(p0.x*(u1*v2-u2*v1)+p1.x*(u2*v0-u0*v2)+p2.x*(u0*v1-u1*v0))/den;
+const f=(p0.y*(u1*v2-u2*v1)+p1.y*(u2*v0-u0*v2)+p2.y*(u0*v1-u1*v0))/den;
+ctx.save();ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.closePath();ctx.clip();ctx.transform(a,b,c,d,e,f);ctx.drawImage(im,0,0);ctx.restore();}
+function drawRibbonImage(im,p,local0,local1){if(!im||!(im.naturalWidth||im.videoWidth))return;
+let iw=im.naturalWidth||im.videoWidth,ih=im.naturalHeight||im.videoHeight;
+// Map media directly onto the two triangles making up the 3D ribbon strip.
+let u0=local0*iw,u1=local1*iw;
+drawTriangleTexture(im,p[0],p[1],p[2],u0,0,u0,ih,u1,ih);
+drawTriangleTexture(im,p[0],p[2],p[3],u0,0,u1,ih,u1,0);
+}
+$('addFiles').onclick=()=>$('files').click();$('files').onchange=e=>addFiles(e.target.files);function addFiles(files){const act=data[selected];[...files].forEach(f=>{if(!f.type.startsWith('image/')&&!f.type.startsWith('video/'))return;const src=URL.createObjectURL(f);act.media.push({type:f.type.startsWith('video/')?'video':'image',src,file:f,filename:f.name});renderMedia();refreshTextures()})}
+$('addUrl').onclick=()=>{let u=$('url').value.trim();if(!u)return;let type=/\.(gif|png|jpe?g|webp|svg)(\?|$)/i.test(u)?'image':/\.(mp4|webm)(\?|$)/i.test(u)?'video':'web';data[selected].media.push({type,src:u});$('url').value='';renderMedia();refreshTextures()};document.addEventListener('paste',e=>{if(document.activeElement.tagName==='INPUT'||document.activeElement.tagName==='TEXTAREA')return;const files=[...e.clipboardData.items].filter(i=>i.kind==='file').map(i=>i.getAsFile());if(files.length)addFiles(files)});document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{e.preventDefault();if(draggedActIndex!==null)return;if(e.dataTransfer.files.length)addFiles(e.dataTransfer.files)});
+function openStage(){let a=data[selected],m=a.media[mediaIndex];if(!m){alert('Add an image, GIF, video or webpage first.');return}$('stage').classList.add('on');$('stageTitle').textContent='ACT '+roman(selected+1);$('stageContent').innerHTML='';let el=document.createElement(m.type==='image'?'img':m.type==='video'?'video':'iframe');el.src=m.src;if(m.type==='video'){el.controls=true;el.autoplay=true;el.loop=true}if(m.type==='web'){el.referrerPolicy='no-referrer'}$('stageContent').append(el);$('count').textContent=(mediaIndex+1)+' / '+a.media.length;let link=$('sourceLink');link.style.display=m.link?'inline':'none';link.href=m.link||'#'}
+$('openMedia').onclick=()=>{mediaIndex=0;openStage()};$('close').onclick=()=>$('stage').classList.remove('on');function stepMedia(d){let n=data[selected].media.length;if(n){mediaIndex=(mediaIndex+d+n)%n;openStage()}}$('prev').onclick=e=>{e.stopPropagation();stepMedia(-1)};$('next').onclick=e=>{e.stopPropagation();stepMedia(1)};$('left').onclick=e=>{e.stopPropagation();select(selected-1)};$('right').onclick=e=>{e.stopPropagation();select(selected+1)};
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key.toLowerCase()==='p')document.body.classList.toggle('hide');if(e.key==='Escape')$('stage').classList.remove('on');if(e.key==='ArrowRight')$('stage').classList.contains('on')?stepMedia(1):select(selected+1);if(e.key==='ArrowLeft')$('stage').classList.contains('on')?stepMedia(-1):select(selected-1)});
+canvas.onpointerdown=e=>{drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!drag)return;angle+=(e.clientX-px)*.008;tilt=Math.max(-1.57079632679,Math.min(1.57079632679,tilt+(e.clientY-py)*.005));px=e.clientX;py=e.clientY};canvas.onpointerup=()=>drag=false;canvas.onwheel=e=>{zoom=Math.max(.22,Math.min(2.4,zoom*(e.deltaY>0?.94:1.06)));e.preventDefault()};
+// 3D helix projected to canvas: camera-space rotation and perspective.
+function project(x,y,z){let c=Math.cos(angle),s=Math.sin(angle),X=x*c-z*s,Z=x*s+z*c,ct=Math.cos(tilt),st=Math.sin(tilt),Y=y*ct-Z*st;Z=y*st+Z*ct;let f=950/(950+Z);return {x:W*.44+X*f*zoom,y:H*.48+Y*f*zoom,z:Z,f}}
+const palette=[['#e4a8ff','#a244ff'],['#ffdc83','#ff7e49'],['#b5dfff','#5456ff']];let hit=[];
+function draw(){frame++;ctx.clearRect(0,0,W,H);ctx.fillStyle='#050505';ctx.fillRect(0,0,W,H);let scale=Math.min(W*.31,H*.47,330),parts=[];hit=[];
+for(let a=0;a<data.length;a++){
+  const turns=2.05, segments=32, gapFraction=.09;
+  for(let j=0;j<segments;j++){
+    const t0=(j+gapFraction/2)/segments, t1=(j+1-gapFraction/2)/segments;
+    const mid=(t0+t1)/2, phase=a*2*Math.PI/data.length, spin=frame*.0013;
+    const theta=mid*turns*Math.PI*2+phase+spin;
+    const radius=scale*(.5+.26*Math.sin(mid*7+a));
+    const tangentLength=radius*(t1-t0)*turns*Math.PI*2;
+    const length=Math.min(scale*.42,tangentLength*.91);
+    // Rotate the 70:40 media module within its plane: long edge follows the spiral.
+    const half=length*(70/40)/2;
+    const halfWidth=length/2;
+    const cx=Math.cos(theta)*radius,cz=Math.sin(theta)*radius,cy=(mid-.5)*scale*2.55;
+    const tx=-Math.sin(theta),tz=Math.cos(theta),rx=Math.cos(theta),rz=Math.sin(theta);
+    // Independent 70:40 rectangular tiles, with narrow gaps between successive steps.
+    const corners=[[-1,-1],[-1,1],[1,1],[1,-1]];
+    const p=corners.map(([along,across])=>project(cx+tx*along*half+rx*across*halfWidth,cy+along*half*(scale*2.55/(radius*turns*Math.PI*2)),cz+tz*along*half+rz*across*halfWidth));
+    parts.push({a,j,p,z:p.reduce((s,v)=>s+v.z,0)/4,t:mid});
+  }
+}
+parts.sort((a,b)=>b.z-a.z);for(let q of parts){let p=q.p;ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);for(let i=1;i<4;i++)ctx.lineTo(p[i].x,p[i].y);ctx.closePath();let grad=ctx.createLinearGradient(p[0].x,p[0].y,p[2].x,p[2].y);grad.addColorStop(0,palette[q.a%palette.length][0]);grad.addColorStop(1,palette[q.a%palette.length][1]);ctx.fillStyle=grad;ctx.globalAlpha=q.a===selected?1:.72;ctx.fill();ctx.strokeStyle='#fff8';ctx.lineWidth=.7;ctx.stroke();ctx.globalAlpha=1;
+if((showAllRibbons || q.a===selected) && data[q.a].media.length){hit.push({p,act:q.a,index:q.j%data[q.a].media.length});
+// Each separated 70:40 tile holds one complete image.
+let n=data[q.a].media.length;
+let index=q.j % n;
+let media=data[q.a].media[index],tex=textureCache.get(q.a+':'+index);
+if(tex)drawRibbonImage(tex,p,0,1);
+else if(media.type==='web'){ctx.save();ctx.fillStyle='#eee';ctx.fill();ctx.restore();}
+}
+
+}
+
+requestAnimationFrame(draw)}draw();canvas.onclick=e=>{if(Math.abs(e.clientX-px)>8||Math.abs(e.clientY-py)>8)return;let x=e.clientX,y=e.clientY;for(let h of hit.slice().reverse()){let p=h.p,inside=false;for(let i=0,j=p.length-1;i<p.length;j=i++){if(((p[i].y>y)!==(p[j].y>y))&&(x<(p[j].x-p[i].x)*(y-p[i].y)/(p[j].y-p[i].y)+p[i].x))inside=!inside}if(inside){selected=h.act;renderControls();mediaIndex=h.index;openStage();return}}};function scaleForHit(){return Math.min(W*.31,H*.47,330)}
+let presentationDirectory=null;
+function fileExtension(m){const name=m.filename||'';const ext=name.match(/\.([a-zA-Z0-9]{1,6})$/);if(ext)return ext[1].toLowerCase();return ({'image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/webp':'webp','image/svg+xml':'svg','video/mp4':'mp4','video/webm':'webm'})[m.file?.type||'']||(m.type==='video'?'mp4':'png')}
+function mediaBlob(m){if(m.file)return Promise.resolve(m.file);if(m.src.startsWith('data:'))return fetch(m.src).then(r=>r.blob());return Promise.resolve(null)}
+async function writeToFolder(dir,name,blob){const handle=await dir.getFileHandle(name,{create:true});const writable=await handle.createWritable();await writable.write(blob);await writable.close()}
+async function savePresentation(){
+ if(!window.showDirectoryPicker){alert('Use Chrome or Edge on your computer. This browser cannot save a presentation folder.');return}
+ const button=$('save');const original='SAVE PRESENTATION FOLDER';button.disabled=true;
+ try{
+  // Reuse the same chosen directory on later saves, when permission remains available.
+  if(!presentationDirectory)presentationDirectory=await window.showDirectoryPicker({mode:'readwrite',id:'drumming-for-love'});
+  const mediaDir=await presentationDirectory.getDirectoryHandle('media',{create:true});
+  const saved=data.map(a=>({title:a.title,desc:a.desc,media:[]}));
+  let total=data.reduce((n,a)=>n+a.media.length,0),done=0;
+  for(let i=0;i<data.length;i++){
+   const actDir=await mediaDir.getDirectoryHandle('act-'+String(i+1).padStart(2,'0'),{create:true});
+   for(let j=0;j<data[i].media.length;j++){
+    const m=data[i].media[j];const entry={type:m.type,src:m.src};if(m.link)entry.link=m.link;
+    const blob=await mediaBlob(m);
+    if(blob){
+     const filename='new-'+crypto.randomUUID()+'.'+fileExtension(m);
+     await writeToFolder(actDir,filename,blob);
+     entry.src='media/act-'+String(i+1).padStart(2,'0')+'/'+filename;
+    }
+    saved[i].media.push(entry);
+    done++;button.textContent='SAVING '+done+' / '+total;
+    await new Promise(resolve=>setTimeout(resolve,0));
+   }
+  }
+   // Serialize from a clean document, not from the transient saving UI.
+   const copy=document.documentElement.cloneNode(true);
+   const saveButton=copy.querySelector('#save');
+   if(saveButton){saveButton.textContent='SAVE PRESENTATION FOLDER';saveButton.disabled=false;saveButton.removeAttribute('disabled')}
+   const stageCopy=copy.querySelector('#stage');
+   if(stageCopy)stageCopy.classList.remove('on');
+   const stageContent=copy.querySelector('#stageContent');
+   if(stageContent)stageContent.replaceChildren();
+   const mediaCopy=copy.querySelector('#media');
+   if(mediaCopy)mediaCopy.replaceChildren();
+   copy.querySelectorAll('#acts button').forEach(b=>b.remove());
+   const toggleCopy=copy.querySelector('#viewToggle');
+   if(toggleCopy)toggleCopy.remove(); // Script reconstructs this control.
+   const serialized=JSON.stringify(saved).replaceAll('<','\\u003c');
+   let html='<!doctype html>\n'+copy.outerHTML;
+   // Replace the entire data declaration, including in already-saved presentations.
+   const dataStart=html.indexOf('let data=');
+   const dataEnd=html.indexOf(',mediaIndex=0,showAllRibbons=',dataStart);
+   if(dataStart<0||dataEnd<0)throw new Error('Could not locate presentation data. Nothing was overwritten.');
+   const endOfView=html.indexOf(',angle=',dataEnd);
+   if(endOfView<0)throw new Error('Could not locate view settings. Nothing was overwritten.');
+   html=html.slice(0,dataStart)+'let data='+serialized+',selected='+selected+',mediaIndex=0,showAllRibbons='+showAllRibbons+html.slice(endOfView);
+  await writeToFolder(presentationDirectory,'presentation.html',new Blob([html],{type:'text/html'}));
+  alert('Saved! Open presentation.html inside the selected folder. Keep its media folder beside it. You can save again after editing.');
+ }catch(e){if(e.name!=='AbortError')alert('Save stopped: '+e.message+'\nYour current presentation is still open. Try again without closing this tab.');}
+ finally{button.textContent=original;button.disabled=false}
+}
+$('save').onclick=savePresentation;renderControls();
+</script>
+</body></html>
